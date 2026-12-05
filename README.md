@@ -11,7 +11,7 @@ Aplicación de microservicios para gestionar catálogo de productos, pedidos y p
 
 ## 📹 Video de Presentación
 
-**Ver video demostrativo**: [YouTube (no listado)](https://youtu.be/tu-enlace-aqui) o [Google Drive](https://drive.google.com/tu-enlace-aqui)
+<img width="1917" height="881" alt="image" src="https://github.com/user-attachments/assets/a4981662-007a-4b1f-8045-978986e5e55a" />
 
 *Duración: 6-8 minutos. Muestra arquitectura, casos de uso, CI/CD, HPA y monitoreo.*
 
