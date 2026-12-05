@@ -6,25 +6,30 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f8f4f0;
+  background: linear-gradient(135deg, #fff5f1 0%, #ffe8dc 50%, #ffdac8 100%);
   color: #333;
+  min-height: 100vh;
 }
 
 .navbar {
-  background: linear-gradient(135deg, #d4a574 0%, #8b6f47 100%);
+  background: linear-gradient(135deg, #d4a574 0%, #c4915a 50%, #8b6f47 100%);
   color: white;
-  padding: 2rem 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 2.5rem 0;
+  box-shadow: 0 8px 16px rgba(139, 111, 71, 0.3);
+  border-bottom: 4px solid #ff9f43;
 }
 
 .navbar h1 {
-  font-size: 2rem;
+  font-size: 2.5rem;
   margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
 }
 
 .subtitle {
-  font-size: 0.95rem;
-  opacity: 0.9;
+  font-size: 1.1rem;
+  opacity: 0.95;
+  font-style: italic;
 }
 
 .container {
@@ -34,56 +39,81 @@ body {
 }
 
 .section {
-  background: white;
-  border-radius: 8px;
-  padding: 2rem;
+  background: linear-gradient(135deg, #ffffff 0%, #fff9f7 100%);
+  border-radius: 12px;
+  padding: 2.5rem;
   margin: 2rem auto;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(212, 165, 116, 0.15);
+  border-left: 4px solid #ff9f43;
+  border-top: 2px solid #d4a574;
 }
 
 .section h2 {
-  color: #8b6f47;
+  color: #d4a574;
   margin-bottom: 1.5rem;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #ff9f43;
+  padding-bottom: 0.75rem;
 }
 
 .producto-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
+  gap: 2rem;
+  margin-top: 1.5rem;
 }
 
 .producto-card {
-  border: 1px solid #e0d5ca;
-  border-radius: 8px;
-  padding: 1.5rem;
+  border: 2px solid #ff9f43;
+  border-radius: 12px;
+  padding: 2rem;
   text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  background: #fafaf8;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  background: linear-gradient(135deg, #fffbf8 0%, #fff5f0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.producto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff9f43, #ff7675, #ff9f43);
 }
 
 .producto-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 16px rgba(212, 165, 116, 0.2);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(255, 159, 67, 0.3);
+  background: linear-gradient(135deg, #fff9f7 0%, #ffefea 100%);
 }
 
 .producto-card h3 {
-  color: #8b6f47;
-  margin-bottom: 0.5rem;
+  color: #d4a574;
+  margin-bottom: 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 700;
 }
 
 .producto-card p {
   font-size: 0.9rem;
   color: #666;
   margin-bottom: 1rem;
+  line-height: 1.5;
 }
 
 .precio {
-  font-size: 1.5rem;
-  color: #d4a574;
-  font-weight: bold;
-  margin: 0.5rem 0;
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, #ff9f43, #ff7675);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  margin: 1rem 0;
 }
 
 .form-group {
@@ -93,69 +123,104 @@ body {
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
-  color: #8b6f47;
-  font-weight: 500;
+  color: #d4a574;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
 }
 
 .form-group input,
 .form-group select {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #e0d5ca;
-  border-radius: 4px;
+  padding: 0.9rem;
+  border: 2px solid #ff9f43;
+  border-radius: 8px;
   font-size: 1rem;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s ease;
+  background-color: #fffbf8;
+}
+
+.form-group input::placeholder {
+  color: #ccc;
 }
 
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
   border-color: #d4a574;
-  box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+  box-shadow: 0 0 0 4px rgba(212, 165, 116, 0.2);
+  background-color: #ffffff;
 }
 
 .btn-primary {
-  background-color: #d4a574;
+  background: linear-gradient(135deg, #ff9f43 0%, #ff7675 100%);
   color: white;
-  padding: 0.75rem 2rem;
+  padding: 1rem 2.5rem;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   font-size: 1rem;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  font-weight: 600;
+  transition: all 0.3s ease;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(255, 159, 67, 0.3);
 }
 
 .btn-primary:hover {
-  background-color: #8b6f47;
+  background: linear-gradient(135deg, #d4a574 0%, #c4915a 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(212, 165, 116, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
 }
 
 #respuesta {
   margin-top: 2rem;
-  padding: 1rem;
-  border-radius: 4px;
+  padding: 1.5rem;
+  border-radius: 8px;
   display: none;
+  border-left: 4px solid;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 #respuesta.success {
   display: block;
-  background-color: #d4edda;
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
   color: #155724;
-  border: 1px solid #c3e6cb;
+  border-left-color: #28a745;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
 }
 
 #respuesta.error {
   display: block;
-  background-color: #f8d7da;
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
   color: #721c24;
-  border: 1px solid #f5c6cb;
+  border-left-color: #dc3545;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
 }
 
 footer {
-  background-color: #8b6f47;
+  background: linear-gradient(135deg, #8b6f47 0%, #6b5537 100%);
   color: white;
   text-align: center;
-  padding: 1.5rem;
-  margin-top: 3rem;
-  font-size: 0.9rem;
+  padding: 2rem;
+  margin-top: 4rem;
+  font-size: 0.95rem;
+  border-top: 4px solid #ff9f43;
+  box-shadow: 0 -8px 16px rgba(0, 0, 0, 0.1);
 }

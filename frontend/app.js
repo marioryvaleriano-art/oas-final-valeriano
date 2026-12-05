@@ -78,9 +78,16 @@ document.getElementById('pedidoForm').addEventListener('submit', async (e) => {
 
 function mostrarRespuesta(mensaje, tipo) {
   const div = document.getElementById('respuesta');
-  div.textContent = mensaje;
+  div.innerHTML = mensaje.replace(/\n/g, '<br>');
   div.className = tipo;
   div.style.display = 'block';
+  
+  // Auto-ocultar después de 5 segundos si es success
+  if(tipo === 'success') {
+    setTimeout(() => {
+      div.style.display = 'none';
+    }, 5000);
+  }
 }
 
 // Inicializar
