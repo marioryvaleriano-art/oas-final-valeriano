@@ -1,0 +1,61 @@
+name: Deploy to EKS
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'k8s/**'
+      - '.github/workflows/deploy.yml'
+
+env:
+  AWS_REGION: us-east-1
+  CLUSTER_NAME: dadajuza-cluster
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-actions-role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Update kubeconfig
+        run: |
+          aws eks update-kubeconfig --name ${{ env.CLUSTER_NAME }} --region ${{ env.AWS_REGION }}
+
+      - name: Deploy base resources
+        run: |
+          kubectl apply -f k8s/base/namespace.yaml
+          kubectl apply -f k8s/base/secrets.yaml
+          kubectl apply -f k8s/base/configmap.yaml
+
+      - name: Deploy services
+        run: |
+          kubectl apply -f k8s/base/catalogo-deployment.yaml
+          kubectl apply -f k8s/base/pedidos-deployment.yaml
+          kubectl apply -f k8s/base/pagos-deployment.yaml
+
+      - name: Deploy Ingress
+        run: |
+          kubectl apply -f k8s/base/ingress.yaml
+
+      - name: Wait for rollout
+        run: |
+          kubectl rollout status deployment/catalogo -n dadajuza --timeout=5m
+          kubectl rollout status deployment/pedidos -n dadajuza --timeout=5m
+          kubectl rollout status deployment/pagos -n dadajuza --timeout=5m
+
+      - name: Verify health
+        run: |
+          kubectl get pods -n dadajuza
+          kubectl get services -n dadajuza
+          kubectl describe ingress -n dadajuza

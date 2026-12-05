@@ -1,0 +1,63 @@
+name: Terraform Infrastructure
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'infra/terraform/**'
+      - '.github/workflows/infra.yml'
+
+env:
+  AWS_REGION: us-east-1
+  TF_VERSION: 1.6.0
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    
+    permissions:
+      id-token: write
+      contents: read
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-actions-role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v2
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Terraform Init
+        working-directory: infra/terraform
+        run: terraform init
+
+      - name: Terraform Plan
+        working-directory: infra/terraform
+        env:
+          TF_VAR_alumno: ${{ secrets.ALUMNO_NAME }}
+          TF_VAR_ambiente: produccion
+        run: |
+          terraform plan -out=tfplan \
+            -var="aws_region=${{ env.AWS_REGION }}"
+
+      - name: Terraform Apply
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        working-directory: infra/terraform
+        env:
+          TF_VAR_alumno: ${{ secrets.ALUMNO_NAME }}
+          TF_VAR_ambiente: produccion
+        run: terraform apply -auto-approve tfplan
+
+      - name: Output endpoints
+        working-directory: infra/terraform
+        run: |
+          echo "=== RDS Endpoint ===" && terraform output rds_endpoint
+          echo "=== EKS Cluster ===" && terraform output eks_cluster_name
+          echo "=== CloudFront Domain ===" && terraform output cloudfront_distribution_domain

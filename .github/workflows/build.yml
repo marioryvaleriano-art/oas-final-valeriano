@@ -1,0 +1,61 @@
+name: Build & Push Images
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'services/**'
+      - '.github/workflows/build.yml'
+
+env:
+  AWS_REGION: us-east-1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    permissions:
+      id-token: write
+      contents: read
+
+    strategy:
+      matrix:
+        service: [catalogo, pedidos, pagos]
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-actions-role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t dadajuza/${{ matrix.service }}:${{ github.sha }} \
+            -t dadajuza/${{ matrix.service }}:latest \
+            services/${{ matrix.service }}
+
+      - name: Push to ECR
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        run: |
+          docker tag dadajuza/${{ matrix.service }}:${{ github.sha }} \
+            $ECR_REGISTRY/dadajuza/${{ matrix.service }}:${{ github.sha }}
+          docker tag dadajuza/${{ matrix.service }}:latest \
+            $ECR_REGISTRY/dadajuza/${{ matrix.service }}:latest
+          docker push $ECR_REGISTRY/dadajuza/${{ matrix.service }}:${{ github.sha }}
+          docker push $ECR_REGISTRY/dadajuza/${{ matrix.service }}:latest
+
+      - name: Update EKS deployment
+        run: |
+          aws eks update-kubeconfig --name dadajuza-cluster --region ${{ env.AWS_REGION }}
+          kubectl set image deployment/${{ matrix.service }} \
+            ${{ matrix.service }}=${{ steps.login-ecr.outputs.registry }}/dadajuza/${{ matrix.service }}:${{ github.sha }} \
+            -n dadajuza || true

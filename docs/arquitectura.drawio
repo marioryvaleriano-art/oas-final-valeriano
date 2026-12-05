@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-04" agent="5.0" version="20.8.0" etag="abc123">
+  <diagram id="arch-dadajuza" name="Dadajuza Pro Fis - Arquitectura AP10">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Título -->
+        <mxCell id="title" value="Dadajuza Pro Fis - Arquitectura en AWS" style="text;html=1;fontSize=20;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="50" y="10" width="400" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- Usuarios -->
+        <mxCell id="users" value="👥 Usuarios&#xa;(Clientes Web)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="80" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Internet -->
+        <mxCell id="internet" value="INTERNET" style="text;html=1;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="400" y="85" width="80" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- CloudFront -->
+        <mxCell id="cf" value="☁️ CloudFront&#xa;(CDN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontSize=10;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="300" y="70" width="100" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Flecha usuarios a CloudFront -->
+        <mxCell id="e1" edge="1" parent="1" source="users" target="cf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="exitPoint"/>
+            <mxPoint as="entryPoint"/>
+          </mxGeometry>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;label=HTTPS" id="e1" value="HTTPS" parent="1"/>
+        </mxCell>
+        
+        <!-- S3 Frontend -->
+        <mxCell id="s3" value="📦 S3&#xa;Frontend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#569A31;fontSize=10;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="300" y="180" width="100" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Flecha CF a S3 -->
+        <mxCell id="e2" edge="1" parent="1" source="cf" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;label=OAC" parent="1"/>
+        </mxCell>
+        
+        <!-- ALB -->
+        <mxCell id="alb" value="🔄 ALB&#xa;(Ingress)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontSize=10;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="550" y="70" width="100" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- CF a ALB -->
+        <mxCell id="e3" edge="1" parent="1" source="cf" target="alb">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=9;label=/api/*" parent="1"/>
+        </mxCell>
+        
+        <!-- VPC -->
+        <mxCell id="vpc" value="VPC (10.0.0.0/16)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1E6F0;strokeWidth=2;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="450" y="200" width="750" height="400" as="geometry"/>
+        </mxCell>
+        
+        <!-- EKS Cluster -->
+        <mxCell id="eks" value="⎈ EKS Cluster" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontSize=11;fontColor=#fff;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="480" y="230" width="650" height="250" as="geometry"/>
+        </mxCell>
+        
+        <!-- Subnets Públicas -->
+        <mxCell id="subnet-pub" value="Subnets Públicas (AZ-a, AZ-b)" style="text;html=1;fontSize=9;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="490" y="240" width="150" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- Nodos EKS -->
+        <mxCell id="node1" value="Node 1&#xa;(t3.medium)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#569A31;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="490" y="270" width="90" height="60" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="node2" value="Node 2&#xa;(t3.medium)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#569A31;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="610" y="270" width="90" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Microservicios -->
+        <mxCell id="cat" value="📚 Catalogo&#xa;(8001)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4A90E2;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="490" y="350" width="90" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="ped" value="📋 Pedidos&#xa;(8002)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4A90E2;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="610" y="350" width="90" height="50" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="pag" value="💳 Pagos&#xa;(8003)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4A90E2;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="730" y="350" width="90" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- HPA -->
+        <mxCell id="hpa" value="HPA&#xa;(2-5 pods)" style="text;html=1;fontSize=8;fontStyle=1;fillColor=#FFD54F" vertex="1" parent="1">
+          <mxGeometry x="615" y="315" width="80" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- RDS Private -->
+        <mxCell id="rds" value="🗄️ RDS PostgreSQL&#xa;(db.t4g.micro)&#xa;3 Schemas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6D6D;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="850" y="310" width="110" height="90" as="geometry"/>
+        </mxCell>
+        
+        <!-- Flujos internos -->
+        <mxCell id="e4" edge="1" parent="1" source="ped" target="cat">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=8;label=HTTP REST" parent="1"/>
+        </mxCell>
+        
+        <mxCell id="e5" edge="1" parent="1" source="cat" target="rds">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=8;label=SQL (schema catalogo)" parent="1"/>
+        </mxCell>
+        
+        <mxCell id="e6" edge="1" parent="1" source="ped" target="rds">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=8;label=SQL (schema pedidos)" parent="1"/>
+        </mxCell>
+        
+        <mxCell id="e7" edge="1" parent="1" source="pag" target="rds">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=8;label=SQL (schema pagos)" parent="1"/>
+        </mxCell>
+        
+        <!-- NAT Gateway -->
+        <mxCell id="nat" value="🔀 NAT Gateway&#xa;(HA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="550" y="480" width="100" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Internet Gateway -->
+        <mxCell id="igw" value="🌐 IGW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="700" y="480" width="80" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Subnets privadas label -->
+        <mxCell id="subnet-priv" value="Subnets Privadas (RDS, EKS nodes internos)" style="text;html=1;fontSize=9;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="490" y="440" width="200" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- Servicios AWS fuera de VPC -->
+        
+        <!-- ECR -->
+        <mxCell id="ecr" value="📦 ECR&#xa;(imágenes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6D6D;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="80" y="350" width="90" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- GitHub Actions -->
+        <mxCell id="gh" value="🔄 GitHub&#xa;Actions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#24292E;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="80" y="440" width="90" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Flujo CI/CD -->
+        <mxCell id="e8" edge="1" parent="1" source="gh" target="ecr">
+          <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=8;label=push imagen" parent="1"/>
+        </mxCell>
+        
+        <mxCell id="e9" edge="1" parent="1" source="ecr" target="ped">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="380" as="targetPoint"/>
+          </mxGeometry>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=8;label=pull image" parent="1"/>
+        </mxCell>
+        
+        <!-- Secrets Manager -->
+        <mxCell id="secrets" value="🔐 Secrets Manager&#xa;(credenciales)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6D6D;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="1050" y="440" width="110" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- CloudWatch + SNS -->
+        <mxCell id="cw" value="📊 CloudWatch&#xa;+ SNS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontSize=9;fontColor=#fff" vertex="1" parent="1">
+          <mxGeometry x="1050" y="350" width="110" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Leyenda -->
+        <mxCell id="legend" value="LEYENDA: 🟦 Microservicios | 🟨 Servicios AWS | 🟩 Almacenamiento | 🟥 BD/Secretos | 🟫 Redes" style="text;html=1;fontSize=9;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="50" y="720" width="1100" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

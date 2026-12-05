@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dadajuza Pro Fis - Repostería por Encargo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <h1>🍰 Dadajuza Pro Fis</h1>
+      <p class="subtitle">Repostería por Encargo</p>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="section">
+      <h2>Catálogo de Productos</h2>
+      <div id="productos" class="producto-grid"></div>
+    </section>
+
+    <section class="section">
+      <h2>Crear Pedido</h2>
+      <form id="pedidoForm">
+        <div class="form-group">
+          <label for="cliente">Nombre del Cliente:</label>
+          <input type="text" id="cliente" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="producto">Producto:</label>
+          <select id="producto" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="cantidad">Cantidad:</label>
+          <input type="number" id="cantidad" min="1" value="1" required>
+        </div>
+
+        <button type="submit" class="btn-primary">Crear Pedido</button>
+      </form>
+
+      <div id="respuesta"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Dadajuza Pro Fis - Curso OAS AP10</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

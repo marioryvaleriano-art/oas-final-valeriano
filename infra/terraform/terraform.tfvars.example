@@ -1,0 +1,11 @@
+# Reemplazar con tus valores y renombrar a terraform.tfvars
+# NO subir terraform.tfvars al repo
+
+aws_region = "us-east-1"
+alumno = "apellido-nombre"  # ej: garcia-juan
+ambiente = "produccion"      # desarrollo, staging, produccion
+db_instance_class = "db.t4g.micro"
+db_allocated_storage = 20
+db_storage_type = "gp3"
+eks_node_count = 2
+eks_node_instance_type = "t3.medium"

@@ -1,0 +1,96 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: dadajuza-db
+    environment:
+      POSTGRES_DB: dadajuza
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  catalogo:
+    build:
+      context: ./services/catalogo
+      dockerfile: Dockerfile
+    container_name: catalogo-service
+    environment:
+      PORT: 8001
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: dadajuza
+      DB_SCHEMA: catalogo
+      DB_USER: catalogo_user
+      DB_PASSWORD: catalogo_pass
+      NODE_ENV: development
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  pedidos:
+    build:
+      context: ./services/pedidos
+      dockerfile: Dockerfile
+    container_name: pedidos-service
+    environment:
+      PORT: 8002
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: dadajuza
+      DB_SCHEMA: pedidos
+      DB_USER: pedidos_user
+      DB_PASSWORD: pedidos_pass
+      CATALOGO_URL: http://catalogo:8001
+      NODE_ENV: development
+    ports:
+      - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      catalogo:
+        condition: service_started
+    restart: unless-stopped
+
+  pagos:
+    build:
+      context: ./services/pagos
+      dockerfile: Dockerfile
+    container_name: pagos-service
+    environment:
+      PORT: 8003
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: dadajuza
+      DB_SCHEMA: pagos
+      DB_USER: pagos_user
+      DB_PASSWORD: pagos_pass
+      NODE_ENV: development
+    ports:
+      - "8003:8003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    image: nginx:alpine
+    container_name: frontend
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
